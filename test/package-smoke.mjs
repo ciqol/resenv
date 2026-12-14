@@ -6,7 +6,6 @@ import { homedir, tmpdir } from 'node:os'
 import { join, resolve, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import ts from 'typescript'
-import { assertNoRuntimeDependencies } from '../scripts/package-dependencies.mjs'
 
 assert.ok(process.argv.length <= 4, 'Usage: npm run test:package -- [package.tgz [release-version]]')
 const suppliedArchive = process.argv[2] ? resolve(process.argv[2]) : undefined
@@ -56,7 +55,6 @@ try {
   const readme = run('tar', ['-xOf', archive, 'package/README.md'], root).stdout
   assert.equal(readme, readFileSync(join(root, 'README.md'), 'utf8'), 'Packed README must match this version of the user guide')
   const packedManifest = JSON.parse(run('tar', ['-xOf', archive, 'package/package.json'], root).stdout)
-  assertNoRuntimeDependencies(packedManifest)
   const dependency = `file:${archive}`
   const dependencies = { [source.name]: dependency }
   // npm ci caches archives, but not necessarily registry metadata. Reuse the
@@ -89,7 +87,9 @@ try {
   assert.equal(manifest.name, source.name)
   assert.equal(manifest.version, releaseVersion ?? source.version)
   assert.equal(manifest.license, source.license)
-  assertNoRuntimeDependencies(manifest)
+  assert.deepEqual(manifest.dependencies ?? {}, {})
+  for (const field of ['optionalDependencies', 'peerDependencies']) assert.deepEqual(manifest[field] ?? {}, {})
+  for (const field of ['bundleDependencies', 'bundledDependencies']) assert.ok(manifest[field] === undefined || manifest[field] === false || (Array.isArray(manifest[field]) && manifest[field].length === 0), `${field} must not add runtime dependencies`)
   assert.deepEqual(Object.keys(runtimePackages), [])
   for (const field of ['scripts', 'devDependencies', 'type', 'overrides']) assert.equal(manifest[field], undefined)
   assert.equal(existsSync(join(directory, 'node_modules/rollup')), false)
