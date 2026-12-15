@@ -13,8 +13,11 @@ Doppler is the only built-in cloud provider. For example,
 `process.env.API_TOKEN`. Resolution happens once at startup; restart the
 application to fetch updated values.
 
-Requires Node.js 20 or later. The package has no runtime npm dependencies and
-is experimental; its API may change between 0.x releases.
+Requires Node.js 20 or later. The package has no runtime npm dependencies.
+
+Starting with 1.0.0, resenv follows [Semantic Versioning](https://semver.org/).
+The documented library API, preload paths, CLI options and Doppler reference
+syntax are stable throughout 1.x. Existing 0.1.3 integrations need no changes.
 
 ## When to choose resenv
 
@@ -146,8 +149,9 @@ resolved copy. CommonJS uses `require('@ciqol/resenv')`.
 
 Doppler is inferred from original values. Without references, the result is an
 unchanged copy and no credentials are accessed. Library failures throw
-`ResenvError`; its `code` identifies the failure. CLI and preload failures exit
-with a safe message.
+`ResenvError`. Use its `code` to identify the failure and `formatError(error)`
+to display a safe message. Message wording can change. CLI and preload
+failures exit with a safe message.
 
 ## Resolution and safety
 
