@@ -73,6 +73,13 @@ mutable for optional replacement. `npm run typecheck` checks implementation and
 specs separately with `strict` and `noUncheckedIndexedAccess`. Rollup generates
 module formats and declarations; do not maintain handwritten declarations.
 
+### Workflow dependencies
+
+Keep exact release tags for official GitHub actions in `ci.yml`. After changing
+action references, run [`gh actions-lock`](https://github.com/github/gh-actions-lock)
+from the repository root, then `gh actions-lock --verify`. Review and commit
+[the generated lockfile](.github/workflows/actions.lock) with the workflow.
+
 ### Package checks
 
 `npm run test:package` packs `dist/` and installs the archive into a temporary
