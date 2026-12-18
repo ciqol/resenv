@@ -11,7 +11,7 @@ assert.ok(process.argv.length <= 4, 'Usage: npm run test:package -- [package.tgz
 const suppliedArchive = process.argv[2] ? resolve(process.argv[2]) : undefined
 const root = fileURLToPath(new URL('..', import.meta.url))
 const releaseVersion = process.argv[3]
-if (releaseVersion) assert.match(releaseVersion, /^0\.\d+\.\d+$/)
+if (releaseVersion) assert.match(releaseVersion, /^(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)$/)
 const env = { PATH: `${dirname(process.execPath)}:${process.env.PATH}` }
 const source = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'))
 const directory = mkdtempSync(join(tmpdir(), 'resenv-package-'))
