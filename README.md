@@ -13,6 +13,10 @@ Doppler is the only built-in cloud provider. For example,
 `process.env.API_TOKEN`. Resolution happens once at startup; restart the
 application to fetch updated values.
 
+**Missing a secret provider?** [Start a discussion](https://github.com/ciqol/resenv/discussions/new?category=ideas)
+and tell us which provider you use, how you authenticate and how you'd like
+to use it with resenv. Keep credentials and secret values private.
+
 Requires Node.js 20 or later. The package has no runtime npm dependencies.
 
 Starting with 1.0.0, resenv follows [Semantic Versioning](https://semver.org/).
@@ -201,7 +205,7 @@ guides follow current development and may describe newer versions. GitHub
 [releases](https://github.com/ciqol/resenv/releases) contain version change notes.
 
 - [Contributing, development and tests](https://github.com/ciqol/resenv/blob/main/CONTRIBUTING.md)
-- [Request provider or platform support](https://github.com/ciqol/resenv/issues/new)
+- [Request platform support](https://github.com/ciqol/resenv/issues/new)
 - [Background: A new Git worktree shouldn't mean another copy of your secrets](https://dev.to/titanron/a-new-git-worktree-shouldnt-mean-another-copy-of-your-secrets-424)
 
 ## License
