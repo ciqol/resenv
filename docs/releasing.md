@@ -2,15 +2,20 @@
 
 Merge an eligible PR to protected `main` to approve publication. PRs and manual
 workflow dispatches run checks only. The sole maintainer approves by merge; no
-second reviewer is required. Keep the package on npm `latest` as regular `0.x.x`
-versions until a reviewed 1.0 transition.
+second reviewer is required. Publish stable versions to npm `latest`.
 
 ## Versioning and publication
 
 [semantic-release](https://github.com/semantic-release/semantic-release) uses
-Conventional Commits: fixes and performance changes bump patch, features bump
-minor, and breaking changes bump minor during 0.x development. Docs and
-maintenance commits alone do not release. Use a matching squash PR title.
+Conventional Commits. Fixes and performance changes bump patch, features bump
+minor, and breaking changes bump major. Docs and maintenance commits alone do
+not release. Use a matching squash PR title. For incompatible changes, include
+`!` after the type or scope and a `BREAKING CHANGE:` footer in the squash
+message describing the migration.
+
+The default analyzer reads the footer from the commit on `main`. Check that
+the squash message retains it before merging. The private root version is a
+local build placeholder. Release versions come from Git tags and commits.
 Keep `v0.1.0` as the baseline and preserve release tags and full Git history.
 Historical beta versions remain available; this flow does not update `beta`.
 
