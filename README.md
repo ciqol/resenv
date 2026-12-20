@@ -19,9 +19,10 @@ to use it with resenv. Keep credentials and secret values private.
 
 Requires Node.js 20 or later. The package has no runtime npm dependencies.
 
-Starting with 1.0.0, resenv follows [Semantic Versioning](https://semver.org/).
-The documented library API, preload paths, CLI options and Doppler reference
-syntax are stable throughout 1.x. Existing 0.1.3 integrations need no changes.
+resenv follows [Semantic Versioning](https://semver.org/). The documented
+library API, preload paths, CLI options and Doppler reference syntax are
+stable throughout 1.x. Applications using 0.1.3 can upgrade directly to
+1.0.1 without code changes.
 
 ## When to choose resenv
 

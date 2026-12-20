@@ -11,7 +11,7 @@ approval. No separate npm or GitHub environment approval is required.
 
 Use standard semantic-release with its official commit-analysis, release-notes,
 npm and GitHub plugins. Publish stable versions to npm `latest`. Follow SemVer
-from 1.0.0 onward. Breaking changes require a major release. Preserve the real
+for 1.x and later. Breaking changes require a major release. Preserve the real
 `v0.1.0` baseline and the engine's normal versioning and tag-before-publish behavior.
 Keep local builds and the root private. Prefer the official plugin defaults;
 do not add release wrappers, formatting overrides or tests of the release engine.

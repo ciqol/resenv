@@ -81,12 +81,24 @@ or conceal findings. See the
 
 ## Failure recovery
 
-Inspect the failed run, npm version and GitHub tag before retrying. The engine
-tags before publishing, so failure may leave a tag or partial release; rerunning
-is not a general repair. Recover the intended version from its original source
-and archive after maintainer review. Do not retag different code or replace a
-published version. Historical beta releases without matching GitHub releases
-need their original evidence for recovery.
+Inspect the failed run, Git tag, GitHub release and npm package before
+retrying. The engine tags before publishing, so a failed run can leave a tag
+or a partial release. Check the intended version against both the current
+versions and the registry's publication history before approving a recovery.
+
+```sh
+npm view @ciqol/resenv versions time --json --prefer-online
+```
+
+A version listed in `time` can be missing from `versions` after unpublishing.
+[npm permanently reserves that version](https://docs.npmjs.com/cli/v11/commands/npm-unpublish/).
+If the version is unavailable, preserve its tag, compare the recovery build
+with the original source and tested archive, and use a reviewed release PR
+for the next unused version. Verify the squash message selects that version.
+
+Do not retag different code or replace a published version. Historical beta
+releases without matching GitHub releases need their original evidence for
+recovery.
 
 No workflow deletes tags, releases or npm versions. Removing obsolete npm
 versions requires explicit authorization; never unpublish the entire package.
